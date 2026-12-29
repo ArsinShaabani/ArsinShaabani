@@ -3,42 +3,42 @@
     "board": [
       [
         0,
-        2,
+        0,
         0,
         0
       ],
       [
+        0,
         4,
         0,
-        0,
-        0
-      ],
-      [
-        2,
-        0,
-        0,
-        0
-      ],
-      [
-        8,
-        16,
-        2,
         2
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
       ]
     ],
-    "score": 60,
+    "score": 0,
     "best_score": 60,
-    "moves": 14,
-    "games_played": 1,
+    "moves": 0,
+    "games_played": 2,
     "best_tile": 16,
     "status": "playing",
-    "last_move": "down",
+    "last_move": "new",
     "last_player": "ArsinShaabani",
     "last_spawn": [
-      0,
+      1,
       1
     ],
-    "updated_at": "2026-12-29 12:32 UTC",
+    "updated_at": "2026-12-29 12:37 UTC",
     "leaderboard": {
       "ArsinShaabani": {
         "moves": 14,
