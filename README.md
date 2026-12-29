@@ -4,6 +4,9 @@
 
 <br />
 
+<a href="https://arsinshaabani.github.io/ArsinShaabani/">
+  <img src="https://img.shields.io/badge/INTERACTIVE_PORTAL-Live_Site_&_Arcade-10B981?style=for-the-badge&logo=vercel&logoColor=white" alt="Interactive Portal" />
+</a>
 <a href="https://avenerix.com">
   <img src="https://img.shields.io/badge/AVENERIX-Co--Founder-4F46E5?style=for-the-badge&logo=sparkles&logoColor=white" alt="Avenerix" />
 </a>
@@ -173,8 +176,14 @@
   <img src="https://img.shields.io/badge/🔄_NEW_GAME-1E293B?style=for-the-badge" alt="New Game" />
 </a>
 
+<br /><br />
+
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade">
+  <img src="https://img.shields.io/badge/⚡_PLAY_INSTANT_60FPS_2048_&_SNAKE-Keyboard_·_Touch_·_Audio-10B981?style=for-the-badge" alt="Play Instant 60fps 2048 & Snake" />
+</a>
+
 <br />
-<sub><strong>How to play:</strong> Click any button above → press <strong>Submit new issue</strong> → GitHub Actions computes the move, redraws the SVG board, logs your score in the Hall of Fame, and auto-closes the issue in ~15 seconds.</sub>
+<sub><strong>Two ways to play:</strong> Play the <strong>shared turn-based board</strong> right here (click a direction → submit the pre-filled issue → board updates in ~15s), or launch the <strong>Instant 60fps Web Arcade</strong> above for real-time keyboard &amp; swipe 2048 + Cyber Snake!</sub>
 
 </div>
 
@@ -287,7 +296,7 @@
 - **PromptSeal & Citation Hallucination RLVR:** ابزار تست رگرسیون پرامپت و مدل‌های زبانی (منتشرشده روی PyPI) و پژوهش کاهش توهم ارجاع در LLMها با GRPO.
 - **ArsinLocalShare & Arsin Print Server:** سرور اشتراک‌گذاری فایل شبکه محلی بدون وابستگی و پرینت‌سرور بی‌سیم برای ESP32/ESP8266.
 
-🎮 **بخش تعاملی:** می‌توانید همین‌جا در صفحه اول گیت‌هاب روی دکمه‌های **بازی 2048** کلیک کنید، در **نظرسنجی پروژه بعدی** رأی دهید یا در **دفترچه یادگار ترمینال** پیام بگذارید!
+🎮 **بخش تعاملی و پورتال وب:** علاوه بر بازی اشتراکی **2048**، **نظرسنجی** و **دفترچه یادگار** روی همین صفحه گیت‌هاب، می‌توانید وارد **[پورتال تعاملی و آرکید ۶۰ فریم](https://arsinshaabani.github.io/ArsinShaabani/#/arcade)** شوید و 2048 و مار نئونی را مستقیم با کیبورد و لمس (به همراه حالت دوزبانه فارسی/انگلیسی) بازی کنید!
 
 </div>
 

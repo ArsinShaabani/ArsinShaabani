@@ -1,0 +1,94 @@
+:root {
+  /* Core Palette — Deep Space Silicon-to-Cloud */
+  --bg-base: #060a15;
+  --bg-elevated: #0c1324;
+  --bg-card: rgba(13, 21, 40, 0.84);
+  --bg-card-hover: rgba(18, 29, 54, 0.94);
+  --bg-inset: #080d1a;
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.36);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-indigo: #6366f1;
+  --accent-cyan: #38bdf8;
+  --accent-emerald: #10b981;
+  --accent-violet: #a855f7;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+
+  --grad-brand: linear-gradient(135deg, #6366f1 0%, #38bdf8 55%, #10b981 100%);
+  --grad-text: linear-gradient(90deg, #ffffff 0%, #e0f2fe 55%, #7dd3fc 100%);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-fa: 'Vazirmatn', 'Inter', Tahoma, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 12px 32px -12px rgba(2, 6, 23, 0.72);
+  --shadow-glow: 0 0 28px rgba(56, 189, 248, 0.16);
+
+  --max-w: 1120px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-fa);
+}
+
+html[dir="rtl"] .stat-label,
+html[dir="rtl"] .status-pill,
+html[dir="rtl"] .nav-badge {
+  font-family: var(--font-fa);
+  letter-spacing: 0;
+}
+
+a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+}

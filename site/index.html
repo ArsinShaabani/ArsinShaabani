@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MohammadReza Shabani (@ArsinShaabani) — Silicon-to-Cloud Portal &amp; Arcade</title>
+  <meta name="description" content="Interactive modular GitHub portfolio &amp; 60fps Arcade of MohammadReza Shabani — Co-Founder @ Avenerix, Founder @ ArsinSoft. AI Systems, Custom OS, OpenWrt Firmware &amp; Hardware Engineering." />
+  <meta name="theme-color" content="#070C18" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/arcade.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#/home" class="brand" aria-label="ArsinShaabani Home">
+        <span class="brand-dot"></span>
+        <span class="brand-name">ArsinShaabani</span>
+        <span class="brand-tag">SILICON→AI</span>
+      </a>
+
+      <nav id="main-nav" class="nav-links" aria-label="Primary Navigation"></nav>
+
+      <div class="topbar-actions">
+        <button id="lang-toggle" class="btn-ghost" type="button" title="Switch Language / تغییر زبان">
+          <span class="lang-pill">FA</span>
+        </button>
+        <a href="https://github.com/ArsinShaabani" target="_blank" rel="noopener" class="btn-primary btn-sm">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button id="mobile-menu-btn" class="btn-ghost mobile-only" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" hidden aria-label="Mobile Navigation"></nav>
+  </header>
+
+  <main id="app" class="app-main" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong id="footer-title">MohammadReza Shabani</strong>
+        <span id="footer-sub">Co-Founder @ Avenerix · Founder @ ArsinSoft (Est. 2005)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/ArsinShaabani" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://avenerix.com" target="_blank" rel="noopener">Avenerix</a>
+        <a href="https://arsinsoft.ir" target="_blank" rel="noopener">ArsinSoft</a>
+        <a href="https://pypi.org/project/promptseal/" target="_blank" rel="noopener">PyPI</a>
+        <a href="mailto:mohammad.reza.shaabani@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./core/app.js"></script>
+</body>
+</html>
