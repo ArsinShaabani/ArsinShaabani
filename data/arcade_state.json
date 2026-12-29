@@ -2,6 +2,12 @@
   "game_2048": {
     "board": [
       [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
         4,
         0,
         0,
@@ -14,35 +20,29 @@
         0
       ],
       [
-        4,
-        0,
-        0,
-        2
-      ],
-      [
-        4,
+        8,
         16,
         2,
-        0
+        2
       ]
     ],
-    "score": 52,
-    "best_score": 52,
-    "moves": 13,
+    "score": 60,
+    "best_score": 60,
+    "moves": 14,
     "games_played": 1,
     "best_tile": 16,
     "status": "playing",
-    "last_move": "left",
+    "last_move": "down",
     "last_player": "ArsinShaabani",
     "last_spawn": [
-      2,
-      3
+      0,
+      1
     ],
-    "updated_at": "2026-12-29 12:28 UTC",
+    "updated_at": "2026-12-29 12:32 UTC",
     "leaderboard": {
       "ArsinShaabani": {
-        "moves": 13,
-        "points": 52
+        "moves": 14,
+        "points": 60
       }
     }
   },
