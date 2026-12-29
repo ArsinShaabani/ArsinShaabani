@@ -33,9 +33,10 @@
     <tspan fill="#34D399" font-weight="700">arsin@silicon-cloud</tspan><tspan fill="#64748B">:</tspan><tspan fill="#38BDF8">~</tspan><tspan fill="#94A3B8">$ tail -n 5 /var/log/visitors.log</tspan>
   </text>
 
-  <text x="30" y="104" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12"><tspan fill="#64748B">[2026-12-29]</tspan> <tspan fill="#38BDF8" font-weight="700">@ArsinShaabani</tspan> <tspan fill="#818CF8">›</tspan> <tspan fill="#E2E8F0">System online! Play 2048, vote in the poll, or leave a note!</tspan></text>
+  <text x="30" y="104" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12"><tspan fill="#64748B">[2026-12-29]</tspan> <tspan fill="#38BDF8" font-weight="700">@ArsinShaabani</tspan> <tspan fill="#818CF8">›</tspan> <tspan fill="#E2E8F0">Hello MohammadReza! Awesome profile</tspan></text>
+  <text x="30" y="130" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12"><tspan fill="#64748B">[2026-12-29]</tspan> <tspan fill="#38BDF8" font-weight="700">@ArsinShaabani</tspan> <tspan fill="#818CF8">›</tspan> <tspan fill="#E2E8F0">System online! Play 2048, vote in the poll, or leave a note!</tspan></text>
 
-  <text x="30" y="136" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
+  <text x="30" y="162" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
     <tspan fill="#34D399" font-weight="700">arsin@silicon-cloud</tspan><tspan fill="#64748B">:</tspan><tspan fill="#38BDF8">~</tspan><tspan fill="#94A3B8">$ </tspan><tspan fill="#38BDF8" class="cursor">█</tspan>
   </text>
 </svg>
