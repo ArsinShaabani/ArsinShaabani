@@ -66,7 +66,7 @@ export const contactPage = {
             <h2 class="section-title">📟 ${isFa ? "دفترچه یادگار زنده ترمینالی" : "Live Visitor Terminal Guestbook"}</h2>
             <p class="section-sub">${isFa ? "همگام‌سازی زنده با پروفایل گیت‌هاب شما — پیام خود را ثبت کنید تا هم اینجا و هم در صفحه اول گیت‌هاب نمایش داده شود!" : "Synced live with the GitHub profile README — sign once to appear in both places!"}</p>
           </div>
-          <a href="https://github.com/${config.repo}/issues/new?title=guestbook%7CHello+MohammadReza!+Awesome+portal&body=Replace+the+message+after+%22guestbook%7C%22+in+the+title+(up+to+66+characters)+and+click+Submit+new+issue!" target="_blank" rel="noopener" class="btn-primary btn-sm">
+          <a href="#/arcade?tab=guestbook" class="btn-primary btn-sm">
             ✍️ ${isFa ? "ثبت پیام در دفترچه یادگار" : "Sign Guestbook"}
           </a>
         </div>

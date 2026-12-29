@@ -2,6 +2,9 @@ import { esc } from "../core/i18n.js";
 
 const BEST_2048_KEY = "arsin_arcade_2048_best";
 const BEST_SNAKE_KEY = "arsin_arcade_snake_best";
+const LOCAL_HOF_KEY = "arsin_arcade_local_hof_v1";
+const LOCAL_POLL_KEY = "arsin_portal_poll_vote_v1";
+const LOCAL_GB_KEY = "arsin_portal_guestbook_v1";
 
 // Lightweight Web Audio API Synth SFX (zero external audio files)
 class SoundFX {
@@ -46,10 +49,31 @@ class SoundFX {
   }
 }
 
+function readJsonStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJsonStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function todayIso() {
+  return new Date().toISOString().slice(0, 10);
+}
+
 export const arcadePage = {
   id: "arcade",
   icon: "🕹️",
-  label: { en: "Arcade", fa: "آرکید 2048" },
+  label: { en: "Arcade", fa: "آرکید و تعامل" },
   badge: { en: "PLAY", fa: "بازی" },
 
   render(ctx) {
@@ -60,13 +84,14 @@ export const arcadePage = {
       <section class="section" style="margin-top:0;">
         <div class="section-header">
           <div>
-            <h1 class="section-title">🕹️ ${isFa ? "آرکید تعاملی — بازی واقعی ۶۰ فریم" : "Interactive Arcade — Instant 60fps Play"}</h1>
-            <p class="section-sub">${isFa ? "با کیبورد (فلش‌ها / WASD) یا سوایپ لمسی بدون تأخیر بازی کنید و رکورد خود را ثبت نمایید." : "Zero-latency keyboard (Arrows / WASD) and touch-swipe arcade, paired with live GitHub community stats."}</p>
+            <h1 class="section-title">🕹️ ${isFa ? "آرکید تعاملی — بازی ۶۰ فریم، نظرسنجی و دفترچه یادگار" : "Interactive Hub — 60fps Arcade, Poll & Visitor Log"}</h1>
+            <p class="section-sub">${isFa ? "همه تعامل‌ها به‌صورت آنی و مستقیم همین‌جا اجرا می‌شوند — بدون نیاز به ساخت Issue در گیت‌هاب." : "Play 2048 & Cyber Snake at 60fps, vote in the build poll, or sign the terminal log — instant & issue-free."}</p>
           </div>
           <div class="arcade-tabs" id="arcade-tabs" role="tablist">
             <button type="button" class="arcade-tab active" data-tab="2048" role="tab">🕹️ 2048</button>
             <button type="button" class="arcade-tab" data-tab="snake" role="tab">🐍 ${isFa ? "مار نئونی" : "Cyber Snake"}</button>
-            <button type="button" class="arcade-tab" data-tab="community" role="tab">🗳️ ${isFa ? "نظرسنجی و یادگار" : "Poll & Log"}</button>
+            <button type="button" class="arcade-tab" data-tab="poll" role="tab">🗳️ ${isFa ? "نظرسنجی" : "Poll"}</button>
+            <button type="button" class="arcade-tab" data-tab="guestbook" role="tab">📟 ${isFa ? "دفترچه یادگار" : "Guestbook"}</button>
           </div>
         </div>
 
@@ -80,10 +105,14 @@ export const arcadePage = {
     const tabsEl = root.querySelector("#arcade-tabs");
     const sfx = new SoundFX();
 
-    let activeTab = "2048";
+    const rawTab = (ctx.params?.get("tab") || "2048").toLowerCase();
+    const initialTab = ["2048", "snake", "poll", "guestbook"].includes(rawTab) ? rawTab : "2048";
+    const initialVote = ctx.params?.get("vote") || "";
+
+    let activeTab = initialTab;
     let cleanupTab = null;
 
-    const mountTab = (tab) => {
+    const mountTab = (tab, autoVote = "") => {
       if (typeof cleanupTab === "function") {
         cleanupTab();
         cleanupTab = null;
@@ -97,8 +126,10 @@ export const arcadePage = {
         cleanupTab = mount2048(stage, ctx, sfx);
       } else if (tab === "snake") {
         cleanupTab = mountSnake(stage, ctx, sfx);
+      } else if (tab === "poll") {
+        cleanupTab = mountPoll(stage, ctx, autoVote);
       } else {
-        cleanupTab = mountCommunity(stage, ctx);
+        cleanupTab = mountGuestbook(stage, ctx);
       }
     };
 
@@ -109,7 +140,7 @@ export const arcadePage = {
     };
 
     tabsEl.addEventListener("click", onTabClick);
-    mountTab("2048");
+    mountTab(initialTab, initialVote);
 
     return () => {
       tabsEl.removeEventListener("click", onTabClick);
@@ -120,13 +151,13 @@ export const arcadePage = {
   onLiveUpdate(root, ctx) {
     const hofEl = root.querySelector("#gh-hof-list");
     if (hofEl && ctx.live.arcade) {
-      hofEl.innerHTML = renderGitHubHallOfFame(ctx.live.arcade, ctx.lang);
+      hofEl.innerHTML = renderHallOfFame(ctx.live.arcade, ctx.lang);
     }
   },
 };
 
 // ---------------------------------------------------------------------------
-// GAME 1: Real-Time 60fps 2048
+// TAB 1: Real-Time 60fps 2048
 // ---------------------------------------------------------------------------
 
 function mount2048(container, ctx, sfx) {
@@ -176,7 +207,6 @@ function mount2048(container, ctx, sfx) {
             <button type="button" id="btn-2048-new" class="btn-primary btn-sm">🔄 ${isFa ? "شروع مجدد (R)" : "New Game (R)"}</button>
             <button type="button" id="btn-2048-undo" class="btn-secondary btn-sm" disabled>↩️ ${isFa ? "برگشت (Z)" : "Undo (Z)"}</button>
             <button type="button" id="btn-2048-sfx" class="btn-ghost btn-sm">🔊 ${isFa ? "صدا روشن" : "SFX On"}</button>
-            <a id="btn-2048-share" href="#" target="_blank" rel="noopener" class="btn-secondary btn-sm">🏆 ${isFa ? "ثبت رکورد در گیت‌هاب" : "Post Score to GitHub"}</a>
           </div>
           <p style="margin:12px 0 0;font-size:0.84rem;color:var(--text-secondary);">
             ${
@@ -189,11 +219,15 @@ function mount2048(container, ctx, sfx) {
 
         <div class="card" style="padding:18px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <strong class="mono" style="font-size:0.82rem;color:var(--accent-cyan);">🏆 ${isFa ? "جدول بازیکنان پروفایل گیت‌هاب" : "GITHUB PROFILE HALL OF FAME"}</strong>
-            <a href="https://github.com/${ctx.config.username}" target="_blank" rel="noopener" class="mono" style="font-size:0.75rem;">${isFa ? "تخته اشتراکی گیت‌هاب ↗" : "Community Board ↗"}</a>
+            <strong class="mono" style="font-size:0.82rem;color:var(--accent-cyan);">🏆 ${isFa ? "جدول امتیازات 2048" : "2048 HALL OF FAME"}</strong>
           </div>
+          <form id="hof-save-form" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+            <input id="hof-player-name" class="search-input" style="min-width:160px;flex:1;padding:7px 13px;" maxlength="20" placeholder="${isFa ? "نام یا @یوزرنیم شما..." : "Your name or @handle..."}" />
+            <button type="submit" class="btn-secondary btn-sm">🏆 ${isFa ? "ثبت امتیاز فعلی" : "Save Score"}</button>
+          </form>
+          <div id="hof-status" style="margin-top:6px;font-size:0.78rem;color:var(--accent-emerald);"></div>
           <div class="hof-list" id="gh-hof-list">
-            ${renderGitHubHallOfFame(ctx.live.arcade, ctx.lang)}
+            ${renderHallOfFame(ctx.live.arcade, ctx.lang)}
           </div>
         </div>
       </div>
@@ -213,10 +247,14 @@ function mount2048(container, ctx, sfx) {
   const undoBtn = container.querySelector("#btn-2048-undo");
   const newBtn = container.querySelector("#btn-2048-new");
   const sfxBtn = container.querySelector("#btn-2048-sfx");
-  const shareBtn = container.querySelector("#btn-2048-share");
+  const hofForm = container.querySelector("#hof-save-form");
+  const hofInput = container.querySelector("#hof-player-name");
+  const hofStatus = container.querySelector("#hof-status");
+  const hofList = container.querySelector("#gh-hof-list");
 
   let grid = [];
   let score = 0;
+  let moves = 0;
   let best = Number(localStorage.getItem(BEST_2048_KEY) || 0);
   let prevState = null;
   let wonAcknowledged = false;
@@ -276,15 +314,6 @@ function mount2048(container, ctx, sfx) {
 
   const getMaxTile = () => Math.max(...grid.flat());
 
-  const updateShareLink = () => {
-    const top = getMaxTile();
-    const title = encodeURIComponent(`guestbook|2048 Arcade Score: ${score} (Max Tile ${top})`);
-    const body = encodeURIComponent(
-      `Click "Submit new issue" to log my 2048 score (${score}, Max Tile ${top}) into MohammadReza's live GitHub Visitor Terminal!`
-    );
-    shareBtn.href = `https://github.com/${ctx.config.repo}/issues/new?title=${title}&body=${body}`;
-  };
-
   const draw = () => {
     let cells = "";
     for (let r = 0; r < 4; r++) {
@@ -301,12 +330,12 @@ function mount2048(container, ctx, sfx) {
     bestEl.textContent = String(best);
     maxEl.textContent = String(getMaxTile());
     undoBtn.disabled = !prevState;
-    updateShareLink();
   };
 
   const reset = () => {
     grid = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
     score = 0;
+    moves = 0;
     prevState = null;
     wonAcknowledged = false;
     gameOver = false;
@@ -364,9 +393,10 @@ function mount2048(container, ctx, sfx) {
     const changed = before.some((row, r) => row.some((v, c) => v !== next[r][c]));
     if (!changed) return;
 
-    prevState = { grid: before, score };
+    prevState = { grid: before, score, moves };
     grid = next;
     score += gained;
+    moves += 1;
     if (score > best) {
       best = score;
       localStorage.setItem(BEST_2048_KEY, String(best));
@@ -402,12 +432,34 @@ function mount2048(container, ctx, sfx) {
     if (!prevState) return;
     grid = prevState.grid;
     score = prevState.score;
+    moves = prevState.moves;
     prevState = null;
     gameOver = false;
     lastSpawn = null;
     lastMerged = new Set();
     overlayEl.hidden = true;
     draw();
+  };
+
+  const onSaveScore = (e) => {
+    e.preventDefault();
+    const rawName = (hofInput.value || "").replace(/^@+/, "").trim() || "Player";
+    const scoreToSave = Math.max(score, best);
+    if (scoreToSave <= 0) {
+      hofStatus.textContent = isFa ? "اول چند حرکت انجام دهید تا امتیاز بگیرید!" : "Make a few moves first to earn points!";
+      return;
+    }
+    const localHof = readJsonStorage(LOCAL_HOF_KEY, {});
+    const prev = localHof[rawName] || { moves: 0, points: 0 };
+    localHof[rawName] = {
+      moves: Math.max(prev.moves || 0, moves || 1),
+      points: Math.max(prev.points || 0, scoreToSave),
+    };
+    writeJsonStorage(LOCAL_HOF_KEY, localHof);
+    hofList.innerHTML = renderHallOfFame(ctx.live.arcade, ctx.lang);
+    hofStatus.textContent = isFa
+      ? `✓ امتیاز ${scoreToSave} برای @${rawName} ثبت شد!`
+      : `✓ Saved ${scoreToSave} pts for @${rawName}!`;
   };
 
   const onKeyDown = (e) => {
@@ -478,6 +530,7 @@ function mount2048(container, ctx, sfx) {
   overlayRestart.addEventListener("click", reset);
   overlayContinue.addEventListener("click", onContinue);
   sfxBtn.addEventListener("click", onToggleSfx);
+  hofForm.addEventListener("submit", onSaveScore);
 
   reset();
 
@@ -490,7 +543,7 @@ function mount2048(container, ctx, sfx) {
 }
 
 // ---------------------------------------------------------------------------
-// GAME 2: Real-Time 60fps Cyber Snake
+// TAB 2: Real-Time 60fps Cyber Snake
 // ---------------------------------------------------------------------------
 
 function mountSnake(container, ctx, sfx) {
@@ -584,7 +637,6 @@ function mountSnake(container, ctx, sfx) {
     ctx2d.fillStyle = "#060b16";
     ctx2d.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle grid dots
     ctx2d.fillStyle = "#162138";
     for (let x = 0; x < GRID; x++) {
       for (let y = 0; y < GRID; y++) {
@@ -592,7 +644,6 @@ function mountSnake(container, ctx, sfx) {
       }
     }
 
-    // Glowing food orb
     ctx2d.save();
     ctx2d.shadowColor = "#38BDF8";
     ctx2d.shadowBlur = 14;
@@ -602,7 +653,6 @@ function mountSnake(container, ctx, sfx) {
     ctx2d.fill();
     ctx2d.restore();
 
-    // Snake body
     snake.forEach((seg, idx) => {
       const isHead = idx === 0;
       ctx2d.fillStyle = isHead ? "#34D399" : idx % 2 === 0 ? "#10B981" : "#059669";
@@ -749,81 +799,165 @@ function mountSnake(container, ctx, sfx) {
 }
 
 // ---------------------------------------------------------------------------
-// TAB 3: Live GitHub Community Poll & Guestbook
+// TAB 3: Instant Interactive Community Build Poll (Zero GitHub Issues!)
 // ---------------------------------------------------------------------------
 
-function mountCommunity(container, ctx) {
+function mountPoll(container, ctx, autoVote = "") {
   const isFa = ctx.lang === "fa";
-  const arcade = ctx.live.arcade || { poll: { votes: {} }, guestbook: { entries: [] } };
-  const votesMap = arcade.poll?.votes || {};
-  const counts = Object.fromEntries(ctx.config.pollOptions.map((o) => [o.id, 0]));
-  Object.values(votesMap).forEach((id) => {
-    if (id in counts) counts[id] += 1;
-  });
-  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const validIds = new Set(ctx.config.pollOptions.map((o) => o.id));
 
-  const pollRows = ctx.config.pollOptions
-    .map((o) => {
-      const cnt = counts[o.id];
-      const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
-      return `
-        <div class="poll-row">
-          <div class="poll-row-head">
-            <span><strong class="mono" style="color:${o.color}">0${o.id}</strong> · ${esc(o.title)}</span>
-            <span class="mono" style="color:${o.color}">${pct}% (${cnt})</span>
-          </div>
-          <div class="poll-track">
-            <div class="poll-fill" style="width:${pct}%;background:${o.color}"></div>
-          </div>
-          <div style="margin-top:8px;">
-            <a href="https://github.com/${ctx.config.repo}/issues/new?title=poll%7Cvote%7C${o.id}&body=Click+Submit+new+issue+to+vote+for+Option+${o.id}!" target="_blank" rel="noopener" class="btn-ghost btn-sm">
-              🗳️ ${isFa ? `رأی به گزینه ${o.id}` : `Vote #${o.id}`} ↗
-            </a>
-          </div>
-        </div>
-      `;
-    })
-    .join("");
+  let myVote = localStorage.getItem(LOCAL_POLL_KEY) || "";
+  if (autoVote && validIds.has(autoVote)) {
+    myVote = autoVote;
+    localStorage.setItem(LOCAL_POLL_KEY, myVote);
+  }
 
-  const entries = arcade.guestbook?.entries?.slice(0, 6) || [];
+  const drawPoll = () => {
+    const baseVotes = { ...(ctx.live.arcade?.poll?.votes || {}) };
+    const counts = Object.fromEntries(ctx.config.pollOptions.map((o) => [o.id, 0]));
+    Object.values(baseVotes).forEach((id) => {
+      if (id in counts) counts[id] += 1;
+    });
+    if (myVote && myVote in counts) {
+      counts[myVote] += 1;
+    }
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
 
-  container.innerHTML = `
-    <div class="grid-2">
+    const rows = ctx.config.pollOptions
+      .map((o) => {
+        const cnt = counts[o.id];
+        const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+        const selected = myVote === o.id;
+        return `
+          <div class="poll-row card" style="padding:16px;border-color:${selected ? o.color : "var(--border-subtle)"};margin-top:12px;">
+            <div class="poll-row-head">
+              <span><strong class="mono" style="color:${o.color}">0${o.id}</strong> · <strong>${esc(o.title)}</strong></span>
+              <span class="mono" style="color:${o.color};font-weight:700;">${pct}% (${cnt})</span>
+            </div>
+            <div class="poll-track">
+              <div class="poll-fill" style="width:${pct}%;background:${o.color}"></div>
+            </div>
+            <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="${selected ? "btn-primary" : "btn-secondary"} btn-sm" data-vote="${o.id}">
+                ${selected ? (isFa ? "✓ رأی انتخاب‌شده شما" : "✓ Your Current Vote") : isFa ? `🗳️ رأی به گزینه ${o.id}` : `🗳️ Vote Option #${o.id}`}
+              </button>
+              ${selected ? `<span class="mono" style="font-size:0.75rem;color:var(--accent-emerald);">${isFa ? "ذخیره آنی انجام شد" : "Recorded instantly"}</span>` : ""}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    container.innerHTML = `
       <div class="card card-rail" style="--rail-color:#A855F7">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-          <h2 class="section-title" style="font-size:1.2rem;">🗳️ ${isFa ? "نظرسنجی زنده پروژه بعدی" : "Live Community Build Poll"}</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title" style="font-size:1.3rem;">🗳️ ${isFa ? "پروژه متن‌باز بعدی چه باشد؟" : "What Should I Build or Open-Source Next?"}</h2>
+            <p class="section-sub">${isFa ? "روی گزینه مورد علاقه‌تان کلیک کنید — رأی شما آنی ثبت می‌شود و هر زمان می‌توانید تغییر دهید." : "Click any option below to cast or switch your vote instantly right here in the portal."}</p>
+          </div>
           <span class="status-pill mono">${total} ${isFa ? "رأی" : "VOTES"}</span>
         </div>
-        <p class="section-sub">${isFa ? "روی هر گزینه کلیک کنید تا رأی شما مستقیم در GitHub ثبت و همگام‌سازی شود." : "1 vote per GitHub user — synced automatically with the profile README."}</p>
-        ${pollRows}
+        ${rows}
       </div>
+    `;
+  };
 
+  const onClick = (e) => {
+    const btn = e.target.closest("[data-vote]");
+    if (!btn) return;
+    const chosen = btn.dataset.vote;
+    if (!validIds.has(chosen)) return;
+    myVote = chosen;
+    localStorage.setItem(LOCAL_POLL_KEY, myVote);
+    drawPoll();
+  };
+
+  container.addEventListener("click", onClick);
+  drawPoll();
+
+  return () => container.removeEventListener("click", onClick);
+}
+
+// ---------------------------------------------------------------------------
+// TAB 4: Instant Interactive Terminal Guestbook (Zero GitHub Issues!)
+// ---------------------------------------------------------------------------
+
+function mountGuestbook(container, ctx) {
+  const isFa = ctx.lang === "fa";
+
+  const drawGb = (notice = "") => {
+    const remoteEntries = ctx.live.arcade?.guestbook?.entries || [
+      {
+        user: "ArsinShaabani",
+        message: "System online! Play 2048, vote in the poll, or leave a note!",
+        date: "2026-12-29",
+      },
+    ];
+    const localEntries = readJsonStorage(LOCAL_GB_KEY, []);
+    const entries = [...localEntries, ...remoteEntries].slice(0, 10);
+
+    container.innerHTML = `
       <div class="card card-rail" style="--rail-color:#10B981">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-          <h2 class="section-title" style="font-size:1.2rem;">📟 ${isFa ? "ترمینال یادگار بازدیدکنندگان" : "Visitor Terminal Log"}</h2>
-          <a href="https://github.com/${ctx.config.repo}/issues/new?title=guestbook%7CHello+MohammadReza!&body=Replace+the+message+after+%22guestbook%7C%22+in+the+title+and+click+Submit+new+issue!" target="_blank" rel="noopener" class="btn-primary btn-sm">✍️ ${isFa ? "ثبت پیام" : "Sign"}</a>
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title" style="font-size:1.3rem;">📟 ${isFa ? "دفترچه یادگار ترمینالی" : "Interactive Visitor Terminal Log"}</h2>
+            <p class="section-sub">${isFa ? "پیام خود را مستقیماً در ترمینال زیر بنویسید تا همین‌جا ثبت شود." : "Drop a signal straight into the terminal log below — instant & issue-free."}</p>
+          </div>
         </div>
+
+        <form id="gb-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+          <input id="gb-user" class="search-input" style="min-width:160px;flex:0 1 200px;" maxlength="22" placeholder="${isFa ? "نام یا @یوزرنیم" : "Name or @handle"}" required />
+          <input id="gb-msg" class="search-input" style="min-width:220px;flex:1;" maxlength="90" placeholder="${isFa ? "یادداشت کوتاه شما..." : "Write a short note..."}" required />
+          <button type="submit" class="btn-primary btn-sm">✍️ ${isFa ? "ثبت در ترمینال" : "Post Signal"}</button>
+        </form>
+        ${notice ? `<div style="margin-bottom:12px;font-size:0.84rem;color:var(--accent-emerald);">${esc(notice)}</div>` : ""}
+
         <div class="guestbook-terminal">
-          <div><span class="term-user">arsin@silicon-cloud</span>:<span class="term-path">~</span>$ tail -n 6 /var/log/visitors.log</div>
+          <div><span class="term-user">arsin@silicon-cloud</span>:<span class="term-path">~</span>$ tail -n 10 /var/log/visitors.log</div>
           ${entries
             .map(
               (e) =>
-                `<div class="gb-line"><span class="gb-date">[${esc(e.date)}]</span> <span class="gb-user">@${esc(e.user)}</span> › ${esc(e.message)}</div>`
+                `<div class="gb-line"><span class="gb-date">[${esc(e.date)}]</span> <span class="gb-user">@${esc(e.user)}</span> <span style="color:#818cf8">›</span> ${esc(e.message)}</div>`
             )
             .join("")}
           <div><span class="term-user">arsin@silicon-cloud</span>:<span class="term-path">~</span>$ <span class="term-cursor"></span></div>
         </div>
       </div>
-    </div>
-  `;
+    `;
 
+    const form = container.querySelector("#gb-form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = (container.querySelector("#gb-user").value || "").replace(/^@+/, "").trim().slice(0, 22);
+      const message = (container.querySelector("#gb-msg").value || "").trim().slice(0, 90);
+      if (!user || !message) return;
+
+      const saved = readJsonStorage(LOCAL_GB_KEY, []);
+      saved.unshift({ user, message, date: todayIso() });
+      writeJsonStorage(LOCAL_GB_KEY, saved.slice(0, 15));
+      drawGb(isFa ? `✓ پیام شما با نام @${user} در ترمینال ثبت شد!` : `✓ Signal logged for @${user}!`);
+    });
+  };
+
+  drawGb();
   return null;
 }
 
-function renderGitHubHallOfFame(arcade, lang) {
+function renderHallOfFame(arcade, lang) {
   const isFa = lang === "fa";
-  const lb = arcade?.game_2048?.leaderboard || { ArsinShaabani: { moves: 13, points: 52 } };
-  const ranked = Object.entries(lb)
+  const remoteLb = arcade?.game_2048?.leaderboard || { ArsinShaabani: { moves: 14, points: 60 } };
+  const localLb = readJsonStorage(LOCAL_HOF_KEY, {});
+  const merged = { ...remoteLb };
+
+  Object.entries(localLb).forEach(([u, st]) => {
+    const prev = merged[u] || { moves: 0, points: 0 };
+    merged[u] = {
+      moves: Math.max(prev.moves || 0, st.moves || 0),
+      points: Math.max(prev.points || 0, st.points || 0),
+    };
+  });
+
+  const ranked = Object.entries(merged)
     .sort((a, b) => (b[1].points || 0) - (a[1].points || 0) || (b[1].moves || 0) - (a[1].moves || 0))
     .slice(0, 5);
 

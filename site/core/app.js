@@ -25,10 +25,15 @@ const liveData = {
   arcade: null,
 };
 
-function parseRouteId() {
-  const raw = (window.location.hash || "").replace(/^#\/?/, "").split("?")[0].trim().toLowerCase();
-  if (raw && PAGES.some((p) => p.id === raw)) return raw;
-  return DEFAULT_PAGE_ID;
+function parseRoute() {
+  const hash = (window.location.hash || "").replace(/^#\/?/, "");
+  const [pathPart, queryPart] = hash.split("?");
+  const id = (pathPart || "").trim().toLowerCase();
+  const params = new URLSearchParams(queryPart || "");
+  return {
+    id: id && PAGES.some((p) => p.id === id) ? id : DEFAULT_PAGE_ID,
+    params,
+  };
 }
 
 function renderNav(activeId) {
@@ -52,7 +57,7 @@ function renderNav(activeId) {
 }
 
 function renderRoute() {
-  const routeId = parseRouteId();
+  const { id: routeId, params } = parseRoute();
   const page = PAGES.find((p) => p.id === routeId) || PAGES[0];
 
   if (typeof currentUnmount === "function") {
@@ -73,8 +78,9 @@ function renderRoute() {
     lang: currentLang,
     config: SITE_CONFIG,
     live: liveData,
-    navigate: (id) => {
-      window.location.hash = `#/${id}`;
+    params,
+    navigate: (id, query = "") => {
+      window.location.hash = query ? `#/${id}?${query}` : `#/${id}`;
     },
     refresh: () => renderRoute(),
   };

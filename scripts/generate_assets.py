@@ -669,7 +669,60 @@ def render_project_card_svg(proj: dict[str, str], repo_meta: dict[str, Any] | No
 
 
 # ---------------------------------------------------------------------------
-# 5. Footer Banner SVG (900 x 112)
+# 5. Portal Launch CTA Button Banner SVG (900 x 88)
+# ---------------------------------------------------------------------------
+
+def render_portal_cta_svg() -> str:
+    return '''<svg width="900" height="88" viewBox="0 0 900 88" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Launch Interactive Web Portal &amp; 60fps Arcade">
+  <defs>
+    <linearGradient id="ctaBg" x1="0" y1="0" x2="900" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="50%" stop-color="#111F42"/>
+      <stop offset="100%" stop-color="#092136"/>
+    </linearGradient>
+    <linearGradient id="ctaBorder" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="ctaBtn" x1="658" y1="20" x2="872" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <clipPath id="ctaClip">
+      <rect width="900" height="88" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes ctaPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .cta-dot { animation: ctaPulse 2s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#ctaClip)">
+    <rect width="900" height="88" fill="url(#ctaBg)"/>
+    <circle cx="80" cy="44" r="95" fill="#4F46E5" opacity="0.16"/>
+    <circle cx="790" cy="44" r="110" fill="#10B981" opacity="0.14"/>
+  </g>
+  <rect x="0.9" y="0.9" width="898.2" height="86.2" rx="15.4" stroke="url(#ctaBorder)" stroke-width="1.6"/>
+
+  <!-- Left Live Dot & Copy -->
+  <circle cx="34" cy="34" r="5" fill="#10B981" class="cta-dot"/>
+  <text x="50" y="39" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.2">EXPLORE THE INTERACTIVE WEB PORTAL &amp; 60FPS ARCADE</text>
+  <text x="50" y="62" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">Interactive Architecture · Filterable Projects · Instant 2048 &amp; Snake · Poll &amp; Guestbook · EN / FA</text>
+
+  <!-- Right Glowing CTA Button -->
+  <rect x="668" y="21" width="206" height="46" rx="12" fill="url(#ctaBtn)"/>
+  <text x="771" y="49" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="0.4">OPEN LIVE PORTAL ↗</text>
+</svg>
+'''
+
+
+# ---------------------------------------------------------------------------
+# 6. Footer Banner SVG (900 x 112)
 # ---------------------------------------------------------------------------
 
 def render_footer_svg() -> str:
@@ -727,6 +780,7 @@ def main() -> int:
     )
 
     (ASSETS_DIR / "hero-banner.svg").write_text(render_hero_svg(), encoding="utf-8")
+    (ASSETS_DIR / "portal-cta.svg").write_text(render_portal_cta_svg(), encoding="utf-8")
     (ASSETS_DIR / "architecture.svg").write_text(render_architecture_svg(), encoding="utf-8")
     (ASSETS_DIR / "github-telemetry.svg").write_text(render_telemetry_svg(data), encoding="utf-8")
     (ASSETS_DIR / "footer-banner.svg").write_text(render_footer_svg(), encoding="utf-8")

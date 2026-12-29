@@ -1,26 +1,34 @@
 <div align="center">
 
-<img src="assets/hero-banner.svg" alt="MohammadReza Shabani — Silicon to Cloud AI & Systems Engineer" width="100%" />
+<a href="https://arsinshaabani.github.io/ArsinShaabani/">
+  <img src="assets/hero-banner.svg" alt="MohammadReza Shabani — Silicon to Cloud AI & Systems Engineer" width="100%" />
+</a>
 
 <br />
 
 <a href="https://arsinshaabani.github.io/ArsinShaabani/">
-  <img src="https://img.shields.io/badge/INTERACTIVE_PORTAL-Live_Site_&_Arcade-10B981?style=for-the-badge&logo=vercel&logoColor=white" alt="Interactive Portal" />
+  <img src="assets/portal-cta.svg" alt="Explore the Interactive Web Portal & 60fps Arcade" width="100%" />
+</a>
+
+<br /><br />
+
+<a href="https://arsinshaabani.github.io/ArsinShaabani/">
+  <img src="https://img.shields.io/badge/🌐_LAUNCH_INTERACTIVE_PORTAL-English-10B981?style=for-the-badge" alt="Interactive Portal English" />
+</a>
+<a href="https://arsinshaabani.github.io/ArsinShaabani/?lang=fa">
+  <img src="https://img.shields.io/badge/🇮🇷_نسخه_فارسی_پورتال-RTL_Live-0EA5E9?style=for-the-badge" alt="Interactive Portal Persian" />
 </a>
 <a href="https://avenerix.com">
   <img src="https://img.shields.io/badge/AVENERIX-Co--Founder-4F46E5?style=for-the-badge&logo=sparkles&logoColor=white" alt="Avenerix" />
 </a>
 <a href="https://arsinsoft.ir">
-  <img src="https://img.shields.io/badge/ARSINSOFT-Founder_·_Since_2005-0EA5E9?style=for-the-badge&logo=buffer&logoColor=white" alt="ArsinSoft" />
+  <img src="https://img.shields.io/badge/ARSINSOFT-Founder_·_Since_2005-0284C7?style=for-the-badge&logo=buffer&logoColor=white" alt="ArsinSoft" />
 </a>
 <a href="https://pypi.org/project/promptseal/">
   <img src="https://img.shields.io/pypi/v/promptseal?style=for-the-badge&logo=pypi&logoColor=white&label=PromptSeal&color=6366F1" alt="PromptSeal PyPI" />
 </a>
 <a href="https://github.com/ArsinShaabani">
   <img src="https://komarev.com/ghpvc/?username=ArsinShaabani&style=for-the-badge&color=7C3AED&label=PROFILE+VIEWS" alt="Profile Views" />
-</a>
-<a href="https://github.com/ArsinShaabani?tab=followers">
-  <img src="https://img.shields.io/github/followers/ArsinShaabani?style=for-the-badge&logo=github&color=0F172A&labelColor=1E293B" alt="Followers" />
 </a>
 
 <br /><br />
@@ -29,7 +37,7 @@
   <a href="#-silicon-to-cloud-architecture">⚡ Architecture</a> &nbsp;·&nbsp;
   <a href="#-ventures">🚀 Ventures</a> &nbsp;·&nbsp;
   <a href="#-flagship-projects">💎 Projects</a> &nbsp;·&nbsp;
-  <a href="#-play-community-2048">🕹️ Play 2048</a> &nbsp;·&nbsp;
+  <a href="#-play-interactive-arcade-2048--cyber-snake">🕹️ Play 2048</a> &nbsp;·&nbsp;
   <a href="#-community-build-poll">🗳️ Poll</a> &nbsp;·&nbsp;
   <a href="#-visitor-terminal-guestbook">📟 Guestbook</a> &nbsp;·&nbsp;
   <a href="#-engineering-telemetry">📊 Telemetry</a> &nbsp;·&nbsp;
@@ -148,42 +156,30 @@
 
 ---
 
-## 🕹️ Play Community 2048
+## 🕹️ Play Interactive Arcade (2048 & Cyber Snake)
 
 <div align="center">
 
-<img src="assets/game-2048.svg" alt="Interactive Community 2048 Board" width="100%" />
-
-<br />
-
-<a href="https://github.com/ArsinShaabani/ArsinShaabani/issues/new?title=2048%7Cmove%7Cleft&body=Click+%22Submit+new+issue%22+below+to+slide+the+2048+board+LEFT.+GitHub+Actions+will+update+the+board+and+close+this+issue+automatically!">
-  <img src="https://img.shields.io/badge/⬅️_LEFT-0E7490?style=for-the-badge" alt="Move Left" />
-</a>
-&nbsp;
-<a href="https://github.com/ArsinShaabani/ArsinShaabani/issues/new?title=2048%7Cmove%7Cup&body=Click+%22Submit+new+issue%22+below+to+slide+the+2048+board+UP.+GitHub+Actions+will+update+the+board+and+close+this+issue+automatically!">
-  <img src="https://img.shields.io/badge/⬆️_UP-4F46E5?style=for-the-badge" alt="Move Up" />
-</a>
-&nbsp;
-<a href="https://github.com/ArsinShaabani/ArsinShaabani/issues/new?title=2048%7Cmove%7Cdown&body=Click+%22Submit+new+issue%22+below+to+slide+the+2048+board+DOWN.+GitHub+Actions+will+update+the+board+and+close+this+issue+automatically!">
-  <img src="https://img.shields.io/badge/⬇️_DOWN-7C3AED?style=for-the-badge" alt="Move Down" />
-</a>
-&nbsp;
-<a href="https://github.com/ArsinShaabani/ArsinShaabani/issues/new?title=2048%7Cmove%7Cright&body=Click+%22Submit+new+issue%22+below+to+slide+the+2048+board+RIGHT.+GitHub+Actions+will+update+the+board+and+close+this+issue+automatically!">
-  <img src="https://img.shields.io/badge/➡️_RIGHT-0284C7?style=for-the-badge" alt="Move Right" />
-</a>
-&nbsp;&nbsp;
-<a href="https://github.com/ArsinShaabani/ArsinShaabani/issues/new?title=2048%7Cnew&body=Click+%22Submit+new+issue%22+below+to+start+a+fresh+2048+game+board!">
-  <img src="https://img.shields.io/badge/🔄_NEW_GAME-1E293B?style=for-the-badge" alt="New Game" />
-</a>
-
-<br /><br />
-
-<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade">
-  <img src="https://img.shields.io/badge/⚡_PLAY_INSTANT_60FPS_2048_&_SNAKE-Keyboard_·_Touch_·_Audio-10B981?style=for-the-badge" alt="Play Instant 60fps 2048 & Snake" />
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade?tab=2048">
+  <img src="assets/game-2048.svg" alt="Play Instant 60fps 2048 & Cyber Snake" width="100%" />
 </a>
 
 <br />
-<sub><strong>Two ways to play:</strong> Play the <strong>shared turn-based board</strong> right here (click a direction → submit the pre-filled issue → board updates in ~15s), or launch the <strong>Instant 60fps Web Arcade</strong> above for real-time keyboard &amp; swipe 2048 + Cyber Snake!</sub>
+
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade?tab=2048">
+  <img src="https://img.shields.io/badge/🕹️_PLAY_2048_(60FPS)-Keyboard_·_Touch_·_Undo-4F46E5?style=for-the-badge" alt="Play 2048" />
+</a>
+&nbsp;
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade?tab=snake">
+  <img src="https://img.shields.io/badge/🐍_PLAY_CYBER_SNAKE-Instant_Canvas_Arcade-10B981?style=for-the-badge" alt="Play Cyber Snake" />
+</a>
+&nbsp;
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/projects">
+  <img src="https://img.shields.io/badge/💎_EXPLORE_ALL_PROJECTS-Interactive_Portal-0284C7?style=for-the-badge" alt="Explore Projects" />
+</a>
+
+<br />
+<sub><strong>Instant gameplay, zero issues:</strong> Click any game above to jump straight into the live 60fps Web Arcade with arrow keys, WASD, touch swipe, audio SFX, and Hall of Fame.</sub>
 
 </div>
 
@@ -193,23 +189,25 @@
 
 <div align="center">
 
-<img src="assets/community-poll.svg" alt="Live Community Build Poll" width="100%" />
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade?tab=poll">
+  <img src="assets/community-poll.svg" alt="Interactive Community Build Poll" width="100%" />
+</a>
 
 <br />
 
-<a href="https://github.com/ArsinShaabani/ArsinShaabani/issues/new?title=poll%7Cvote%7C1&body=Click+%22Submit+new+issue%22+to+vote+for+Option+1+(AIOS+v2).+1+vote+per+user!">
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade?tab=poll&vote=1">
   <img src="https://img.shields.io/badge/01_·_AIOS_v2-7C3AED?style=for-the-badge" alt="Vote Option 1: AIOS v2" />
 </a>
 &nbsp;
-<a href="https://github.com/ArsinShaabani/ArsinShaabani/issues/new?title=poll%7Cvote%7C2&body=Click+%22Submit+new+issue%22+to+vote+for+Option+2+(ArsinWRT).+1+vote+per+user!">
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade?tab=poll&vote=2">
   <img src="https://img.shields.io/badge/02_·_ArsinWRT-0284C7?style=for-the-badge" alt="Vote Option 2: ArsinWRT" />
 </a>
 &nbsp;
-<a href="https://github.com/ArsinShaabani/ArsinShaabani/issues/new?title=poll%7Cvote%7C3&body=Click+%22Submit+new+issue%22+to+vote+for+Option+3+(SurfaceRT__OS).+1+vote+per+user!">
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade?tab=poll&vote=3">
   <img src="https://img.shields.io/badge/03_·_SurfaceRT_OS-059669?style=for-the-badge" alt="Vote Option 3: SurfaceRT_OS" />
 </a>
 &nbsp;
-<a href="https://github.com/ArsinShaabani/ArsinShaabani/issues/new?title=poll%7Cvote%7C4&body=Click+%22Submit+new+issue%22+to+vote+for+Option+4+(PromptSeal).+1+vote+per+user!">
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade?tab=poll&vote=4">
   <img src="https://img.shields.io/badge/04_·_PromptSeal-D97706?style=for-the-badge" alt="Vote Option 4: PromptSeal" />
 </a>
 
@@ -221,12 +219,14 @@
 
 <div align="center">
 
-<img src="assets/guestbook.svg" alt="Live Visitor Terminal Guestbook" width="100%" />
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade?tab=guestbook">
+  <img src="assets/guestbook.svg" alt="Interactive Visitor Terminal Guestbook" width="100%" />
+</a>
 
 <br />
 
-<a href="https://github.com/ArsinShaabani/ArsinShaabani/issues/new?title=guestbook%7CHello+MohammadReza!+Awesome+profile&body=Replace+the+message+after+%22guestbook%7C%22+in+the+title+(up+to+66+characters)+and+click+Submit+new+issue+to+appear+in+my+terminal+log!">
-  <img src="https://img.shields.io/badge/✍️_SIGN_THE_TERMINAL_GUESTBOOK-10B981?style=for-the-badge&logo=gnubash&logoColor=white" alt="Sign the Guestbook" />
+<a href="https://arsinshaabani.github.io/ArsinShaabani/#/arcade?tab=guestbook">
+  <img src="https://img.shields.io/badge/✍️_SIGN_THE_TERMINAL_GUESTBOOK-Open_Interactive_Terminal-10B981?style=for-the-badge&logo=gnubash&logoColor=white" alt="Sign the Guestbook" />
 </a>
 
 </div>
@@ -296,7 +296,7 @@
 - **PromptSeal & Citation Hallucination RLVR:** ابزار تست رگرسیون پرامپت و مدل‌های زبانی (منتشرشده روی PyPI) و پژوهش کاهش توهم ارجاع در LLMها با GRPO.
 - **ArsinLocalShare & Arsin Print Server:** سرور اشتراک‌گذاری فایل شبکه محلی بدون وابستگی و پرینت‌سرور بی‌سیم برای ESP32/ESP8266.
 
-🎮 **بخش تعاملی و پورتال وب:** علاوه بر بازی اشتراکی **2048**، **نظرسنجی** و **دفترچه یادگار** روی همین صفحه گیت‌هاب، می‌توانید وارد **[پورتال تعاملی و آرکید ۶۰ فریم](https://arsinshaabani.github.io/ArsinShaabani/#/arcade)** شوید و 2048 و مار نئونی را مستقیم با کیبورد و لمس (به همراه حالت دوزبانه فارسی/انگلیسی) بازی کنید!
+🎮 **پورتال تعاملی و آرکید وب:** برای بازی آنی **2048** و **مار نئونی**، شرکت در **نظرسنجی** یا ثبت پیام در **دفترچه یادگار** (بدون نیاز به ساخت Issue)، کافیست روی هر دکمه کلیک کنید یا مستقیم وارد **[پورتال تعاملی فارسی](https://arsinshaabani.github.io/ArsinShaabani/?lang=fa)** شوید!
 
 </div>
 

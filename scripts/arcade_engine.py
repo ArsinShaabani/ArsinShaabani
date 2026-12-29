@@ -443,7 +443,7 @@ def render_game_2048_svg(game: dict[str, Any]) -> str:
   <text x="394" y="241" fill="#94A3B8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1">TOP COMMUNITY PLAYERS</text>
   <text x="836" y="241" text-anchor="end" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">RANKED BY POINTS</text>
 {chr(10).join(lb_svg)}
-  <text x="614" y="381" text-anchor="middle" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11">Click a direction below → submit the pre-filled issue → board updates automatically</text>
+  <text x="614" y="381" text-anchor="middle" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11">Click below to play instant 60fps 2048 &amp; Cyber Snake in the Interactive Web Portal</text>
 </svg>
 '''
 
@@ -484,9 +484,7 @@ def render_poll_svg(poll: dict[str, Any]) -> str:
 
     total_badge = f"{total} VOTE" if total == 1 else f"{total} VOTES"
     footer_note = (
-        "No votes yet — be the first to steer my next open-source release!"
-        if total == 0
-        else "1 vote per GitHub user · click any option below to cast or switch your vote"
+        "Click any option below to cast or switch your vote instantly in the Interactive Portal"
     )
 
     grads = "\n".join(
