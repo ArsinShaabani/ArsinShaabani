@@ -1,0 +1,136 @@
+<svg width="900" height="282" viewBox="0 0 900 282" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MohammadReza Shabani — Silicon to Cloud AI &amp; Systems Engineer">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="900" y2="282" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060A15"/>
+      <stop offset="50%" stop-color="#0D1630"/>
+      <stop offset="100%" stop-color="#071224"/>
+    </linearGradient>
+    <linearGradient id="heroTopRail" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="80%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="nameGrad" x1="200" y1="90" x2="700" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+    <radialGradient id="orbIndigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="heroClip">
+      <rect width="900" height="282" rx="20"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes traceFlow {
+      0% { stroke-dashoffset: 240; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseOnline {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes blinkHero {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .trace-a { stroke-dasharray: 28 212; animation: traceFlow 5.5s linear infinite; }
+    .trace-b { stroke-dasharray: 22 218; animation: traceFlow 6.8s linear infinite reverse; }
+    .online-dot { animation: pulseOnline 2.2s ease-in-out infinite; }
+    .hero-cur { animation: blinkHero 1.05s step-end infinite; }
+  </style>
+
+  <g clip-path="url(#heroClip)">
+    <rect width="900" height="282" fill="url(#heroBg)"/>
+    <rect width="900" height="4" fill="url(#heroTopRail)"/>
+
+    <!-- Ambient Glows -->
+    <circle cx="240" cy="115" r="190" fill="url(#orbIndigo)"/>
+    <circle cx="670" cy="140" r="185" fill="url(#orbCyan)"/>
+
+    <!-- Subtle Engineering Dot Grid -->
+    <g fill="#334155" opacity="0.28">
+      <circle cx="40" cy="68" r="1"/><circle cx="70" cy="68" r="1"/><circle cx="100" cy="68" r="1"/>
+      <circle cx="40" cy="98" r="1"/><circle cx="70" cy="98" r="1"/><circle cx="100" cy="98" r="1"/>
+      <circle cx="800" cy="68" r="1"/><circle cx="830" cy="68" r="1"/><circle cx="860" cy="68" r="1"/>
+      <circle cx="800" cy="98" r="1"/><circle cx="830" cy="98" r="1"/><circle cx="860" cy="98" r="1"/>
+    </g>
+
+    <!-- Left PCB Circuit Traces -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 0 112 H 74 L 96 134 H 148" stroke="#1E293B" stroke-width="1.6"/>
+      <path d="M 0 112 H 74 L 96 134 H 148" stroke="#38BDF8" stroke-width="2" class="trace-a"/>
+      <circle cx="148" cy="134" r="3.5" fill="#0B1222" stroke="#38BDF8" stroke-width="1.6"/>
+
+      <path d="M 0 166 H 52 L 78 148 H 126" stroke="#1E293B" stroke-width="1.4"/>
+      <path d="M 0 166 H 52 L 78 148 H 126" stroke="#818CF8" stroke-width="1.8" class="trace-b"/>
+      <circle cx="126" cy="148" r="3" fill="#0B1222" stroke="#818CF8" stroke-width="1.5"/>
+
+      <path d="M 0 206 H 88 L 112 184 H 146" stroke="#1E293B" stroke-width="1.3"/>
+      <circle cx="146" cy="184" r="2.8" fill="#0B1222" stroke="#34D399" stroke-width="1.4"/>
+    </g>
+
+    <!-- Right PCB Circuit Traces -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 900 112 H 826 L 804 134 H 752" stroke="#1E293B" stroke-width="1.6"/>
+      <path d="M 900 112 H 826 L 804 134 H 752" stroke="#38BDF8" stroke-width="2" class="trace-a"/>
+      <circle cx="752" cy="134" r="3.5" fill="#0B1222" stroke="#38BDF8" stroke-width="1.6"/>
+
+      <path d="M 900 166 H 848 L 822 148 H 774" stroke="#1E293B" stroke-width="1.4"/>
+      <path d="M 900 166 H 848 L 822 148 H 774" stroke="#A855F7" stroke-width="1.8" class="trace-b"/>
+      <circle cx="774" cy="148" r="3" fill="#0B1222" stroke="#A855F7" stroke-width="1.5"/>
+
+      <path d="M 900 206 H 812 L 788 184 H 754" stroke="#1E293B" stroke-width="1.3"/>
+      <circle cx="754" cy="184" r="2.8" fill="#0B1222" stroke="#F59E0B" stroke-width="1.4"/>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="898.5" height="280.5" rx="19.5" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Top HUD Bar -->
+  <rect x="26" y="22" width="276" height="26" rx="13" fill="#0B1426" stroke="#1E293B" stroke-width="1.1"/>
+  <circle cx="42" cy="35" r="4" fill="#10B981" class="online-dot"/>
+  <text x="54" y="39" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">ONLINE · TEHRAN, IR · 20+ YRS</text>
+
+  <rect x="650" y="22" width="224" height="26" rx="13" fill="#0B1426" stroke="#1E293B" stroke-width="1.1"/>
+  <text x="762" y="39" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700" letter-spacing="0.6">SILICON → OS → CLOUD → AI</text>
+
+  <!-- Main Title -->
+  <text x="450" y="109" text-anchor="middle" fill="url(#nameGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="37" font-weight="800" letter-spacing="1.2">MOHAMMADREZA SHABANI</text>
+
+  <text x="450" y="139" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500">
+    <tspan fill="#38BDF8" font-weight="700">@ArsinShaabani</tspan>
+    <tspan fill="#475569">  •  </tspan>
+    <tspan fill="#E2E8F0" font-weight="600">Co-Founder @ Avenerix</tspan>
+    <tspan fill="#475569">  •  </tspan>
+    <tspan fill="#E2E8F0" font-weight="600">Founder @ ArsinSoft</tspan>
+  </text>
+
+  <!-- Domain Chips -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">
+    <rect x="148" y="160" width="142" height="28" rx="14" fill="#1E1B4B" stroke="#6366F1" stroke-width="1"/>
+    <text x="219" y="178" text-anchor="middle" fill="#C7D2FE">AI &amp; LLM SYSTEMS</text>
+
+    <rect x="302" y="160" width="152" height="28" rx="14" fill="#082F49" stroke="#38BDF8" stroke-width="1"/>
+    <text x="378" y="178" text-anchor="middle" fill="#BAE6FD">OS &amp; FIRMWARE</text>
+
+    <rect x="466" y="160" width="146" height="28" rx="14" fill="#063125" stroke="#10B981" stroke-width="1"/>
+    <text x="539" y="178" text-anchor="middle" fill="#A7F3D0">CLOUD &amp; INFRA</text>
+
+    <rect x="624" y="160" width="132" height="28" rx="14" fill="#3B2206" stroke="#F59E0B" stroke-width="1"/>
+    <text x="690" y="178" text-anchor="middle" fill="#FDE68A">HARDWARE LAB</text>
+  </g>
+
+  <!-- Bottom Embedded Terminal Prompt -->
+  <rect x="70" y="212" width="760" height="44" rx="11" fill="#060B15" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="90" y="239" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
+    <tspan fill="#10B981" font-weight="700">arsin@deck</tspan><tspan fill="#64748B">:</tspan><tspan fill="#38BDF8">~</tspan><tspan fill="#94A3B8">$ </tspan><tspan fill="#E2E8F0">turning board-level silicon, custom OS &amp; AI agents into shipped products </tspan><tspan fill="#38BDF8" class="hero-cur">█</tspan>
+  </text>
+</svg>

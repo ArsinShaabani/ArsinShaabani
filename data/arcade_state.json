@@ -1,0 +1,63 @@
+{
+  "game_2048": {
+    "board": [
+      [
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        4,
+        16,
+        2
+      ]
+    ],
+    "score": 52,
+    "best_score": 52,
+    "moves": 12,
+    "games_played": 1,
+    "best_tile": 16,
+    "status": "playing",
+    "last_move": "down",
+    "last_player": "ArsinShaabani",
+    "last_spawn": [
+      0,
+      1
+    ],
+    "updated_at": "2026-12-29 11:27 UTC",
+    "leaderboard": {
+      "ArsinShaabani": {
+        "moves": 12,
+        "points": 52
+      }
+    }
+  },
+  "poll": {
+    "question": "What should I build or open-source next?",
+    "votes": {},
+    "updated_at": "2026-12-29 11:27 UTC"
+  },
+  "guestbook": {
+    "entries": [
+      {
+        "user": "ArsinShaabani",
+        "message": "System online! Play 2048, vote in the poll, or leave a note!",
+        "date": "2026-12-29"
+      }
+    ]
+  }
+}

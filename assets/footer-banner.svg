@@ -1,0 +1,39 @@
+<svg width="900" height="112" viewBox="0 0 900 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silicon to Cloud Footer">
+  <defs>
+    <linearGradient id="footBg" x1="0" y1="0" x2="900" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070C18"/>
+      <stop offset="50%" stop-color="#0E1730"/>
+      <stop offset="100%" stop-color="#070C18"/>
+    </linearGradient>
+    <linearGradient id="footRail" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <clipPath id="footClip">
+      <rect width="900" height="112" rx="18"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes footPulse {
+      0% { stroke-dashoffset: 320; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .f-trace { stroke-dasharray: 36 284; animation: footPulse 5s linear infinite; }
+  </style>
+
+  <g clip-path="url(#footClip)">
+    <rect width="900" height="112" fill="url(#footBg)"/>
+    <rect y="108.5" width="900" height="3.5" fill="url(#footRail)"/>
+    <path d="M 0 56 H 130 L 154 38 H 190" stroke="#1E293B" stroke-width="1.3"/>
+    <path d="M 0 56 H 130 L 154 38 H 190" stroke="#38BDF8" stroke-width="1.8" class="f-trace"/>
+    <path d="M 900 56 H 770 L 746 38 H 710" stroke="#1E293B" stroke-width="1.3"/>
+    <path d="M 900 56 H 770 L 746 38 H 710" stroke="#A855F7" stroke-width="1.8" class="f-trace"/>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="110.5" rx="17.5" stroke="#1E293B" stroke-width="1.5"/>
+
+  <text x="450" y="49" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Building Intelligent Systems from Bare-Metal Silicon to Cloud AI</text>
+  <text x="450" y="76" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+    <tspan fill="#818CF8" font-weight="700">AVENERIX</tspan> · <tspan fill="#38BDF8" font-weight="700">ARSINSOFT (EST. 2005)</tspan> · TEHRAN, IRAN · @ArsinShaabani
+  </text>
+</svg>

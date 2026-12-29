@@ -1,0 +1,37 @@
+<svg width="436" height="156" viewBox="0 0 436 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Citation Hallucination RLVR">
+  <defs>
+    <linearGradient id="cbg_citation-hallucination-rlvr" x1="0" y1="0" x2="436" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1020"/>
+      <stop offset="100%" stop-color="#10192F"/>
+    </linearGradient>
+    <clipPath id="cclip_citation-hallucination-rlvr">
+      <rect width="436" height="156" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cclip_citation-hallucination-rlvr)">
+    <rect width="436" height="156" fill="url(#cbg_citation-hallucination-rlvr)"/>
+    <rect width="436" height="3" fill="#EC4899"/>
+    <circle cx="408" cy="24" r="70" fill="#EC4899" opacity="0.08"/>
+  </g>
+  <rect x="0.75" y="0.75" width="434.5" height="154.5" rx="13.5" stroke="#1E293B" stroke-width="1.3"/>
+
+  <!-- Category & Badge -->
+  <text x="22" y="29" fill="#EC4899" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.8">AI RESEARCH · GRPO / RLVR</text>
+  <rect x="308" y="14" width="106" height="21" rx="10.5" fill="#3B0A25" stroke="#EC4899" stroke-width="0.9"/>
+  <text x="360.8" y="28" text-anchor="middle" fill="#EC4899" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">Stanford Ext.</text>
+
+  <!-- Repo Display Title -->
+  <text x="22" y="56" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="800">Citation Hallucination RLVR</text>
+
+  <!-- Description -->
+  <text x="22" y="80" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">Reducing LLM citation hallucinations via GRPO &amp;</text>
+  <text x="22" y="97" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">relevance-aware deterministic verification against</text>
+  <text x="22" y="114" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">live CrossRef and OpenAlex academic indexes.</text>
+
+  <!-- Footer -->
+  <line x1="22" y1="126" x2="414" y2="126" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="28" cy="141" r="4.2" fill="#3572A5"/>
+  <text x="39" y="145" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600">Python / PyTorch</text>
+  <text x="414" y="145" text-anchor="end" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="10.5">CrossRef + OpenAlex · Dec 2026</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg width="880" height="292" viewBox="0 0 880 292" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Community Build Poll">
+  <defs>
+    <linearGradient id="pollBg" x1="0" y1="0" x2="880" y2="292" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070C18"/>
+      <stop offset="100%" stop-color="#0D162A"/>
+    </linearGradient>
+    <linearGradient id="pollAccent" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="pollGrad1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#A855F7"/></linearGradient>
+    <linearGradient id="pollGrad2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient>
+    <linearGradient id="pollGrad3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#10B981"/></linearGradient>
+    <linearGradient id="pollGrad4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D97706"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+    <clipPath id="pollClip">
+      <rect width="880" height="292" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#pollClip)">
+    <rect width="880" height="292" fill="url(#pollBg)"/>
+    <rect width="880" height="3.5" fill="url(#pollAccent)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="878.5" height="290.5" rx="17.5" stroke="#1E293B" stroke-width="1.5"/>
+
+  <text x="32" y="39" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="800">COMMUNITY BUILD POLL</text>
+  <text x="32" y="57" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">What should I build or open-source next?</text>
+
+  <rect x="752" y="24" width="96" height="24" rx="12" fill="#131F38" stroke="#38BDF8" stroke-width="1"/>
+  <text x="800" y="40" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">0 VOTES</text>
+
+  <rect x="32" y="76" width="26" height="18" rx="5" fill="#A855F7" opacity="0.18"/>  <text x="45" y="89" text-anchor="middle" fill="#A855F7" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">01</text>  <text x="68" y="89" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">AIOS v2 — Multi-Agent Edge AI &amp; Voice</text>  <text x="444" y="89" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="10.3">Go · Local LLMs · Semantic Memory · Raspberry Pi</text>  <text x="848" y="89" text-anchor="end" fill="#A855F7" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="800">0%  <tspan fill="#64748B" font-weight="500">(0 votes)</tspan></text>  <rect x="32" y="100" width="816" height="10" rx="5" fill="#111A2E" stroke="#1E293B" stroke-width="0.9"/>
+  <rect x="32" y="124" width="26" height="18" rx="5" fill="#38BDF8" opacity="0.18"/>  <text x="45" y="137" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">02</text>  <text x="68" y="137" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">ArsinWRT — More Router Builds &amp; PXE Tools</text>  <text x="444" y="137" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="10.3">Linux 6.18 · OpenWrt · Dual-Band Wi-Fi · Netboot</text>  <text x="848" y="137" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="800">0%  <tspan fill="#64748B" font-weight="500">(0 votes)</tspan></text>  <rect x="32" y="148" width="816" height="10" rx="5" fill="#111A2E" stroke="#1E293B" stroke-width="0.9"/>
+  <rect x="32" y="172" width="26" height="18" rx="5" fill="#10B981" opacity="0.18"/>  <text x="45" y="185" text-anchor="middle" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">03</text>  <text x="68" y="185" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">SurfaceRT_OS — GPU &amp; Touch Wireless Display</text>  <text x="444" y="185" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="10.3">Pure C · ARM UEFI · Tegra 3/4 Bare-Metal</text>  <text x="848" y="185" text-anchor="end" fill="#10B981" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="800">0%  <tspan fill="#64748B" font-weight="500">(0 votes)</tspan></text>  <rect x="32" y="196" width="816" height="10" rx="5" fill="#111A2E" stroke="#1E293B" stroke-width="0.9"/>
+  <rect x="32" y="220" width="26" height="18" rx="5" fill="#F59E0B" opacity="0.18"/>  <text x="45" y="233" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800">04</text>  <text x="68" y="233" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">PromptSeal — Agentic Eval &amp; RLVR Suite</text>  <text x="444" y="233" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="10.3">Python · PyPI · GRPO · Deterministic Verification</text>  <text x="848" y="233" text-anchor="end" fill="#F59E0B" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="800">0%  <tspan fill="#64748B" font-weight="500">(0 votes)</tspan></text>  <rect x="32" y="244" width="816" height="10" rx="5" fill="#111A2E" stroke="#1E293B" stroke-width="0.9"/>
+
+  <text x="440" y="277" text-anchor="middle" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11">No votes yet — be the first to steer my next open-source release!</text>
+</svg>
